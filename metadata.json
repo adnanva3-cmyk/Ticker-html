@@ -1,0 +1,5 @@
+{
+  "name": "LED Market Ticker Dashboard",
+  "description": "A high-resolution (5506x605) market dashboard designed for ultra-wide LED screens, featuring live indices, stock charts, and a scrolling marquee.",
+  "requestFramePermissions": []
+}
