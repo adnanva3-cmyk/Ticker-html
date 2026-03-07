@@ -6,20 +6,20 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-body {
+html, body {
   margin: 0;
   padding: 0;
   background-color: #000;
+  width: 5506px;
+  height: 605px;
   overflow: hidden;
-  cursor: none; /* Hide cursor for terminal players */
-  user-select: none; /* Prevent accidental text selection */
+  cursor: none;
+  user-select: none;
   -webkit-user-select: none;
 }
 
 #root {
   width: 5506px;
   height: 605px;
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: block;
 }
