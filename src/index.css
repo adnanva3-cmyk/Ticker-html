@@ -11,9 +11,15 @@ body {
   padding: 0;
   background-color: #000;
   overflow: hidden;
+  cursor: none; /* Hide cursor for terminal players */
+  user-select: none; /* Prevent accidental text selection */
+  -webkit-user-select: none;
 }
 
 #root {
   width: 5506px;
   height: 605px;
+  position: absolute;
+  top: 0;
+  left: 0;
 }

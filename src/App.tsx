@@ -173,6 +173,13 @@ const Marquee = ({ items }: { items: TrendItem[] }) => {
 
 export default function App() {
   const [markets, setMarkets] = useState<MarketData[]>([]);
+  const [time, setTime] = useState(new Date());
+
+  // Precise Clock Update
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Initialize history
   useEffect(() => {
@@ -214,11 +221,14 @@ export default function App() {
 
   return (
     <div 
-      className="bg-[#020202] text-white overflow-hidden flex flex-col font-sans select-none"
+      className="bg-[#020202] text-white overflow-hidden flex flex-col font-sans select-none relative"
       style={{ width: '5506px', height: '605px' }}
     >
+      {/* Terminal Heartbeat Indicator (Top Left Corner) */}
+      <div className="absolute top-0 left-0 w-1 h-1 bg-emerald-500/20 z-50 animate-pulse" />
+
       {/* Header / Top Bar */}
-      <div className="flex items-center justify-between px-16 py-6 border-b border-white/5">
+      <div className="flex items-center justify-between px-16 py-6 border-b border-white/5 bg-black">
         <div className="flex items-center gap-12">
           {/* BeBright Company Logo */}
           <div className="flex flex-col items-start mr-6 group">
@@ -285,7 +295,7 @@ export default function App() {
           <div className="flex flex-col items-end">
             <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.4em]">Server Time</span>
             <span className="text-3xl font-mono font-bold tracking-tight text-white/90">
-              {new Date().toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+              {time.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}
             </span>
           </div>
         </div>
